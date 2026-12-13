@@ -25,6 +25,10 @@ FIELDS = [
     "deadline-receipt-tender-date-lot",
     "estimated-value-glo",
     "estimated-value-cur-glo",
+    "estimated-value-proc",
+    "estimated-value-cur-proc",
+    "estimated-value-lot",
+    "estimated-value-cur-lot",
     "notice-type",
     "procedure-type",
 ]

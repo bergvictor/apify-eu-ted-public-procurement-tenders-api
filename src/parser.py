@@ -91,7 +91,7 @@ def build_ted_query(
     if q:
         clauses.append(f'FT ~ "{q}"')
 
-    return " AND ".join(clauses)
+    return " AND ".join(clauses) + " SORT BY publication-date DESC"
 
 
 def normalize_notice(raw: dict[str, Any]) -> dict[str, Any]:
@@ -128,8 +128,16 @@ def normalize_notice(raw: dict[str, Any]) -> dict[str, Any]:
         "procedureType": _first_str(raw.get("procedure-type")),
         "cpvCode": cpvs[0] if cpvs else None,
         "cpvCodes": cpvs[:10],
-        "estimatedValue": _first_float(raw.get("estimated-value-glo")),
-        "currency": _first_str(raw.get("estimated-value-cur-glo")),
+        "estimatedValue": (
+            _first_float(raw.get("estimated-value-glo"))
+            or _first_float(raw.get("estimated-value-proc"))
+            or _first_float(raw.get("estimated-value-lot"))
+        ),
+        "currency": (
+            _first_str(raw.get("estimated-value-cur-glo"))
+            or _first_str(raw.get("estimated-value-cur-proc"))
+            or _first_str(raw.get("estimated-value-cur-lot"))
+        ),
         "publicationDate": pub_date[:10] if pub_date else None,
         "submissionDeadline": deadline[:10] if deadline else None,
         "tedUrl": f"https://ted.europa.eu/en/notice/-/detail/{pub_num}" if pub_num else None,
