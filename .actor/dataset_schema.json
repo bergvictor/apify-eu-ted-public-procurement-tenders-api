@@ -1,0 +1,42 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "EU & Norway Public Tenders",
+      "transformation": {
+        "fields": [
+          "publicationNumber",
+          "title",
+          "buyerName",
+          "buyerCountry",
+          "buyerEmail",
+          "noticeType",
+          "cpvCodes",
+          "estimatedValue",
+          "currency",
+          "publicationDate",
+          "submissionDeadline",
+          "tedUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "publicationNumber": { "label": "TED #", "format": "text" },
+          "title": { "label": "Tender Title", "format": "text" },
+          "buyerName": { "label": "Public Buyer", "format": "text" },
+          "buyerCountry": { "label": "Country", "format": "text" },
+          "buyerEmail": { "label": "Buyer Email", "format": "text" },
+          "noticeType": { "label": "Notice Type", "format": "text" },
+          "cpvCodes": { "label": "CPV", "format": "array" },
+          "estimatedValue": { "label": "Est. Value", "format": "number" },
+          "currency": { "label": "Currency", "format": "text" },
+          "publicationDate": { "label": "Published", "format": "text" },
+          "submissionDeadline": { "label": "Deadline", "format": "text" },
+          "tedUrl": { "label": "TED Notice", "format": "link" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "title": "EU & Norway TED Public Procurement Tenders API Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "countries": {
+      "title": "Buyer Countries (ISO-3 Codes)",
+      "type": "array",
+      "description": "Optional 3-letter ISO country codes (e.g. 'NOR' Norway, 'SWE' Sweden, 'DNK' Denmark, 'DEU' Germany, 'FRA' France, 'NLD' Netherlands, 'FIN' Finland). Leave empty for all EU/EEA.",
+      "editor": "stringList",
+      "prefill": ["NOR", "SWE", "DNK"],
+      "default": []
+    },
+    "cpvCodes": {
+      "title": "CPV Industry Codes",
+      "type": "array",
+      "description": "Optional 8-digit Common Procurement Vocabulary codes (e.g. '72000000' IT & Software, '79000000' Business Consulting, '33000000' Medical Equipment, '45000000' Construction).",
+      "editor": "stringList",
+      "prefill": ["72000000"],
+      "default": []
+    },
+    "query": {
+      "title": "Full-Text Keyword (Optional)",
+      "type": "string",
+      "description": "Optional full-text keyword across tender notices (e.g. 'cloud', 'cybersecurity', 'software', 'AI', 'solar').",
+      "editor": "textfield",
+      "default": ""
+    },
+    "noticeTypes": {
+      "title": "Notice Types",
+      "type": "array",
+      "description": "TED eForms notice types: 'cn-standard' (Contract Notice / open RFP), 'pin-only' (Prior Information), 'can-standard' (Contract Award). Leave empty for all types.",
+      "editor": "stringList",
+      "prefill": ["cn-standard"],
+      "default": ["cn-standard"]
+    },
+    "daysBack": {
+      "title": "Days Back",
+      "type": "integer",
+      "description": "Lookback window in calendar days from today (1 to 180).",
+      "minimum": 1,
+      "maximum": 180,
+      "prefill": 30,
+      "default": 30
+    },
+    "activeOnly": {
+      "title": "Active Tenders Scope Only",
+      "type": "boolean",
+      "description": "Restrict TED search scope to ACTIVE procurement notices.",
+      "default": true
+    },
+    "onlyNew": {
+      "title": "Only Return New Tenders (Delta Monitor)",
+      "type": "boolean",
+      "description": "Persist seen TED publication numbers in a named Apify Key-Value Store so daily scheduled GovTech/bid monitors only emit and charge for newly published tenders.",
+      "default": false
+    },
+    "stateStoreName": {
+      "title": "State Key-Value Store Name",
+      "type": "string",
+      "description": "Named Apify Key-Value Store used to persist seen TED publication numbers when onlyNew is enabled.",
+      "editor": "textfield",
+      "default": "eu-ted-seen"
+    },
+    "maxResults": {
+      "title": "Max Tenders",
+      "type": "integer",
+      "description": "Maximum number of tenders to return (1 to 500).",
+      "minimum": 1,
+      "maximum": 500,
+      "prefill": 15,
+      "default": 25
+    }
+  }
+}

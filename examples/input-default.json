@@ -1,0 +1,8 @@
+{
+  "countries": ["NOR", "SWE", "DNK"],
+  "cpvCodes": ["72000000"],
+  "noticeTypes": ["cn-standard"],
+  "daysBack": 45,
+  "activeOnly": true,
+  "maxResults": 15
+}

@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "eu-ted-public-procurement-tenders-api",
+  "title": "EU & Norway TED Public Procurement Tenders API (eForms)",
+  "description": "Fast zero-proxy official EU TED v3 API scraper: active European & Norwegian/Nordic public procurement tenders, RFPs, CPV codes, buyer names & emails, estimated values & deadlines with onlyNew monitoring at $5/1k.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 4096,
+  "defaultMemoryMbytes": 512,
+  "dockerfile": "../Dockerfile",
+  "dockerContextDir": "../",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}
