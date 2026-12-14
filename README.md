@@ -35,7 +35,7 @@ Try a free live browser search (no signup) at **[vimplement-tools.pages.dev/eu-t
 https://mcp.apify.com/?actors=vimplement/eu-ted-public-procurement-tenders-api
 ```
 
-Grab ready-to-import **n8n workflows & MCP configs for all 15 zero-proxy Actors** in [vimplement-mcp-toolkit](https://github.com/bergvictor/vimplement-mcp-toolkit) or try all **11 free live browser checkers** at [vimplement-tools.pages.dev](https://vimplement-tools.pages.dev).
+Grab **[15 Free n8n Workflows](https://github.com/bergvictor/vimplement-mcp-toolkit)** & Claude/Cursor MCP configs for all **[16+ Zero-Proxy Apify APIs](https://apify.com/vimplement)**, or try all **[14 Free Live Browser Tools](https://vimplement-tools.pages.dev)**.
 
 ---
 
@@ -45,3 +45,5 @@ Grab ready-to-import **n8n workflows & MCP configs for all 15 zero-proxy Actors*
 - **[SEC Form D Startup Funding Leads](https://apify.com/vimplement/sec-form-d-startup-funding-leads-api)** (`$8/1k`) — Private USD rounds, CEOs & phones
 - **[ClinicalTrials.gov Studies & PI Contacts](https://apify.com/vimplement/clinicaltrials-gov-studies-contacts-api)** (`$4/1k`) — Recruiting biotech trials & emails
 - **[FDA 510(k) Medical Devices & Recalls](https://apify.com/vimplement/openfda-medical-devices-recalls-api)** (`$4/1k`) — Clearances & Class I recalls
+
+> **Need a custom Slack/HubSpot/Clay daily alert pipeline?** Book a $299 flat 48h setup: https://www.vimplement.com/en/book?need=weekly-workflow&service=aiAutomation
