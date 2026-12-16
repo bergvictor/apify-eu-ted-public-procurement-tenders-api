@@ -1,8 +1,43 @@
 # EU & Norway TED Public Procurement Tenders API (eForms)
 
-Fast, zero-proxy **Official EU TED v3 Public Procurement Tender scraper** covering all 27 EU member states plus Norway, Iceland, and Liechtenstein — extract active public RFPs, buyer names & emails, CPV industry codes, estimated contract values, and submission deadlines at **`$5 / 1,000` tenders**.
+Fast, zero-proxy **Official EU TED v3 Public Procurement Tender scraper** covering all 27 EU member states plus Norway, Iceland, and Liechtenstein — extract active public RFPs, buyer names & emails, CPV industry codes, estimated contract values, and submission deadlines at **`$5 / 1,000` tenders** (`$0.005/tender`, `$0/mo` minimum).
 
-Try a free live browser search (no signup) at **[vimplement-tools.pages.dev/eu-ted-tenders/](https://vimplement-tools.pages.dev/eu-ted-tenders/)**, then automate daily European & Nordic public-bid alerts here.
+> **Try free & compare before you automate:**
+> - **Free Live Browser Checker (zero signup):** [Free EU & Norway TED Tenders Lookup](https://vimplement-tools.pages.dev/eu-ted-tenders/)
+> - **BOFU Comparison & Guide:** [GovCon & Public Tenders API Suite (EU TED + SAM.gov + USASpending)](https://vimplement-tools.pages.dev/govcon-tenders-api/) · [SAM.gov + EU TED Automated n8n Alerts Guide](https://vimplement-tools.pages.dev/guides/sam-gov-eu-ted-tenders-n8n-alerts/)
+> - **Ecosystem & Setup:** [22 Free Tools](https://vimplement-tools.pages.dev) · [22 MIT n8n Workflows](https://vimplement-tools.pages.dev/n8n-templates/) · [22 Live APIs](https://apify.com/vimplement) · [Done-For-You 48h Pipeline Setup (`$299` flat)](https://vimplement-tools.pages.dev/dfy-setup/?preset=govcon)
+
+## Why Use This API vs `$3,000–$12,000/yr` Mercell, Opic & TED Aggregators
+
+| Feature | This Actor (`vimplement`) | Mercell / Opic / Aggregators | DIY TED v3 eForms Scripts |
+| --- | --- | --- | --- |
+| **Pricing** | **`$5 / 1,000` tenders** (`$0.005/tender`, `$0/mo`) | `$3,000–$12,000/yr` annual contract | Engineering & maintenance time |
+| **Coverage & Source** | **27 EU states + Norway / EEA (official TED v3 API)** | Country-tiered seat packages | Raw TED v3 expert query syntax |
+| **Proxies / API Keys** | **None required** | Enterprise login / paid API tier | Query schema & pagination handling |
+| **Clean Normalized Fields** | **English-preferred title, buyer email, CPVs, value & deadline** | Web portal / CSV exports | Nested eForms XML/JSON parsing |
+| **Delta Deduplication (`onlyNew`)** | **Built-in KV store (`eu-ted-seen`, dupes free)** | Email digests only | DIY state database |
+| **MCP + n8n Native** | **Yes** (Official MCP Registry + MIT n8n workflows) | No native MCP | Custom HTTP glue |
+
+## 10-Second Claude Code / Cursor MCP Setup
+
+Add this to Claude Desktop, Claude Code, Cursor, VS Code, or Windsurf (or generate multi-Actor configs at **[vimplement-tools.pages.dev/mcp-server/](https://vimplement-tools.pages.dev/mcp-server/)**):
+
+```json
+{
+  "mcpServers": {
+    "eu-ted-tenders": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?actors=vimplement/eu-ted-public-procurement-tenders-api",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}
+```
+
+- **n8n Synchronous Endpoint:** `POST https://api.apify.com/v2/acts/vimplement~eu-ted-public-procurement-tenders-api/run-sync-get-dataset-items`
+- **Done-For-You 48h Tender Pipeline (`$299` flat):** [Get daily EU/Nordic CPV alerts wired into Slack, HubSpot, Clay, or n8n](https://vimplement-tools.pages.dev/dfy-setup/?preset=govcon) — `$0` retainer.
 
 ## What This Actor Extracts
 
@@ -29,25 +64,19 @@ Try a free live browser search (no signup) at **[vimplement-tools.pages.dev/eu-t
 }
 ```
 
-## Use with MCP (Claude Desktop, Cursor, Windsurf) & n8n
-
-```text
-https://mcp.apify.com/?actors=vimplement/eu-ted-public-procurement-tenders-api
-```
-
 ## Official Global MCP Registry & Interactive Setup Hubs
 
-Connect this Actor alongside all **22 Zero-Proxy Apify APIs** in seconds:
+Connect this Actor alongside all **22 Live APIs** in seconds:
 
-- **Official Global MCP Registry:** [`io.github.bergvictor/vimplement-mcp-toolkit`](https://registry.modelcontextprotocol.io/v0/servers?search=vimplement) — live listing in the official Model Context Protocol Registry.
-- **Interactive MCP Config Generator:** [vimplement-tools.pages.dev/mcp-server/](https://vimplement-tools.pages.dev/mcp-server/) — 1-click copy configs for Claude Desktop, Cursor, VS Code, Windsurf, and n8n.
-- **21 Free Importable n8n Workflows:** [vimplement-tools.pages.dev/n8n-templates/](https://vimplement-tools.pages.dev/n8n-templates/) — 1-click copy or download ready-to-import JSON templates (also on [GitHub](https://github.com/bergvictor/vimplement-mcp-toolkit)).
-- **20 Free Live Browser Tools:** [vimplement-tools.pages.dev](https://vimplement-tools.pages.dev) — zero-signup live checkers including our [EU & Norway TED Tenders Lookup](https://vimplement-tools.pages.dev/eu-ted-tenders/).
-- **Done-For-You 48h Pipeline Setup (`$299` flat):** [Book a custom GovTech / Slack / HubSpot / Clay / n8n setup](https://vimplement-tools.pages.dev/dfy-setup/) — live in 48 hours, fixed price, no retainers.
+- **Official Global MCP Registry (`v1.22.0`):** [`io.github.bergvictor/vimplement-mcp-toolkit`](https://registry.modelcontextprotocol.io/v0/servers?search=vimplement) — live listing in the official Model Context Protocol Registry.
+- **Interactive MCP Config Generator:** [vimplement-tools.pages.dev/mcp-server/](https://vimplement-tools.pages.dev/mcp-server/) — 1-click copy configs for Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, and n8n.
+- **22 Free MIT n8n Workflows:** [vimplement-tools.pages.dev/n8n-templates/](https://vimplement-tools.pages.dev/n8n-templates/) — 1-click copy or download ready-to-import JSON templates (also on [GitHub](https://github.com/bergvictor/vimplement-mcp-toolkit)).
+- **22 Free Live Browser Tools:** [vimplement-tools.pages.dev](https://vimplement-tools.pages.dev) — zero-signup live checkers including our [EU & Norway TED Tenders Lookup](https://vimplement-tools.pages.dev/eu-ted-tenders/).
+- **Done-For-You 48h Pipeline Setup (`$299` flat):** [Book a custom GovTech / Slack / HubSpot / Clay / n8n setup](https://vimplement-tools.pages.dev/dfy-setup/?preset=govcon) — live in 48 hours, fixed price, no retainers.
 
 ---
 
-### More Fast Zero-Proxy APIs by Victor (`vimplement` — 22 Total)
+### More Fast Zero-Proxy APIs by Victor (`vimplement` — 22 Live APIs)
 - **[SAM.gov US Federal Contracts API](https://apify.com/vimplement/sam-gov-federal-contracts-api)** (`$5/1k`) — Active US RFPs & `.gov`/`.mil` officer emails
 - **[USASpending.gov Federal Contract Awards API](https://apify.com/vimplement/usaspending-federal-contract-awards-api)** (`$5/1k`) — Awarded US contracts, prime winners & recompete dates
 - **[Norway Brreg Company & CEO Registry](https://apify.com/vimplement/norway-brreg-company-lead-registry-scraper)** (`$5/1k`) — Official `data.brreg.no` firms & CEOs
