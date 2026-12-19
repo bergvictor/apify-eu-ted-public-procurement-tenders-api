@@ -1,5 +1,8 @@
 # EU & Norway TED Public Procurement Tenders API (eForms)
 
+[![Watch 45s Live Demo on YouTube](https://img.youtube.com/vi/et9lvzmhZh8/maxresdefault.jpg)](https://youtu.be/et9lvzmhZh8)
+> **Watch the live walkthrough:** [EU & Norway TED Public Procurement Tenders API ($5/1k | eForms + n8n + MCP Demo)](https://youtu.be/et9lvzmhZh8)
+
 Fast, zero-proxy **Official EU TED v3 Public Procurement Tender scraper** covering all 27 EU member states plus Norway, Iceland, and Liechtenstein — extract active public RFPs, buyer names & emails, CPV industry codes, estimated contract values, and submission deadlines at **`$5 / 1,000` tenders** (`$0.005/tender`, `$0/mo` minimum).
 
 > **Try free & compare before you automate:**
